@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
@@ -12,10 +12,6 @@
     <ProjectReference Include="..\ExpensesTracker.TestLib\ExpensesTracker.TestLib.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
-    <PackageReference Include="ExpensesTracker.TestLib" Version="1.0.0" />
-  </ItemGroup>
-
   <ItemGroup Condition="'$(Configuration)'=='Debug-ProjRef'">
     <PackageReference Include="ExpensesTracker.TestLib">
       <Version>1.0.0</Version>
@@ -23,6 +19,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove=".gitignore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExpensesTracker.TestLib\ExpensesTracker.TestLib.csproj" />
     <ProjectReference Include="..\ExpensesTracker\ExpensesTracker.csproj" />
   </ItemGroup>
 
